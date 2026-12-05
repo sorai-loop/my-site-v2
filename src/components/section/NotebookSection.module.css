@@ -216,12 +216,15 @@
 }
 
 /* ==========================================================================
-   手記1ページ 統一モード（本文28行 = 100svh 固定）
+   手記1ページ 2段階
+   - 1 : 本文28行 = 100svh
+   - 2 : セクション全体(ヘッダ3行+本文28行+フッター1行) = 100svh
    ========================================================================== */
 .section.pageFit {
   --notebook-pad-top: max(clamp(0.75rem, 2vh, 1.25rem), env(safe-area-inset-top, 0px));
   --notebook-pad-bottom: max(clamp(1rem, 2.5vh, 1.75rem), env(safe-area-inset-bottom, 0px));
-  /* 本文28行エリアがちょうど 100svh になる行高（極小画面での文字潰れ防止に下限 18px） */
+  --notebook-footer-gap: 0.5rem;
+
   --line-height: max(
     18px,
     calc(100svh / var(--min-notebook-lines, 28))
@@ -233,6 +236,18 @@
   padding-top: var(--notebook-pad-top);
   padding-bottom: var(--notebook-pad-bottom);
   box-sizing: border-box;
+}
+
+@media (max-width: 768px) and (min-height: 720px) {
+  .section.pageFit {
+    --line-height: calc(
+      (100svh - var(--notebook-pad-top) - var(--notebook-pad-bottom) - var(--notebook-footer-gap)) /
+        (var(--min-notebook-lines, 28) + 4)
+    );
+    height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+  }
 }
 
 @media (max-width: 768px) {
@@ -298,7 +313,7 @@
   height: var(--line-height);
   min-height: var(--line-height);
   padding-top: 0;
-  margin-top: 0.5rem;
+  margin-top: var(--notebook-footer-gap, 0.5rem);
 }
 
 /* ==========================================================================
@@ -340,10 +355,11 @@
     padding-right: 0.5rem;
   }
 
-  /* PC: pageFit 上書き設定（本文28行 = 100svh で全セクション統一） */
+  /* PC: pageFit 上書き設定（Stage 1: 本文28行 = 100svh） */
   .section.pageFit {
     --notebook-pad-top: clamp(1.2rem, 2.5vh, 2rem);
     --notebook-pad-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+    --notebook-footer-gap: 0.75rem;
     --line-height: max(
       18px,
       calc(100svh / var(--min-notebook-lines, 28))
@@ -378,7 +394,20 @@
   }
 
   .pageFit .pageFooterLine {
-    margin-top: 0.75rem;
+    margin-top: var(--notebook-footer-gap, 0.75rem);
+  }
+}
+
+/* 縦幅 860px 以上なら見出し・フッター込みでセクション全体 = 100svh */
+@media (min-width: 769px) and (min-height: 860px) {
+  .section.pageFit {
+    --line-height: calc(
+      (100svh - var(--notebook-pad-top) - var(--notebook-pad-bottom) - var(--notebook-footer-gap)) /
+        (var(--min-notebook-lines, 28) + 4)
+    );
+    height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
   }
 }
 
