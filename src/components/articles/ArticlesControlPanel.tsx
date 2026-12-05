@@ -20,6 +20,8 @@ export type ArticlesControlPanelProps = {
  * 記事セクションの操作パネルコンポーネント。
  * 配管フレーム内に、記事総数カウンタ、スピードメーター、タグフィルター、検索窓、および本棚を配置。
  */
+export const MAX_DESKTOP_TAGS = 10;
+
 export const ArticlesControlPanel = ({
   totalCount,
   meterAngle,
@@ -31,7 +33,8 @@ export const ArticlesControlPanel = ({
   children,
   className,
 }: ArticlesControlPanelProps) => {
-  const countStr = String(totalCount).padStart(2, '0');
+  const countDigits = String(totalCount).padStart(2, '0').split('');
+  const visibleTags = tags.slice(0, MAX_DESKTOP_TAGS);
 
   return (
     <div className={className ? `${styles.controlPanel} ${className}` : styles.controlPanel}>
@@ -42,8 +45,11 @@ export const ArticlesControlPanel = ({
             <div className={styles.counterWrapper}>
               <span className={styles.counterLabel}>TOTAL NOTES</span>
               <div className={styles.counterDigits} aria-label={`記事総数 ${totalCount}件`}>
-                <span className={styles.digitCell}>{countStr[0]}</span>
-                <span className={styles.digitCell}>{countStr[1]}</span>
+                {countDigits.map((digit, index) => (
+                  <span key={index} className={styles.digitCell}>
+                    {digit}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -55,7 +61,7 @@ export const ArticlesControlPanel = ({
           <div className={styles.tagsCol}>
             <span className={styles.tagsLabel}>FILTER BY TAG</span>
             <div className={styles.tagsGrid}>
-              {tags.map((tag) => {
+              {visibleTags.map((tag) => {
                 const isActive = selectedTag === tag;
                 return (
                   <button

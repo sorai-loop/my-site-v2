@@ -308,8 +308,13 @@
     padding: 0.42rem 0.65rem;
   }
 
+  /* PCでは上位10個のみ表示 */
   .tagButton:nth-child(n+7) {
     display: block;
+  }
+
+  .tagButton:nth-child(n+11) {
+    display: none;
   }
 
   .embeddedBookshelf {

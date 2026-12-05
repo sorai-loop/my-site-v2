@@ -29,15 +29,18 @@ export function createBooksFromArticles(
   return articles.map((article, index) => {
     const chunkIndex = Math.floor(index / 4);
     const posInChunk = index % 4;
+    const chunkSize = Math.min(4, articles.length - chunkIndex * 4);
 
     // 特殊配置の場所: L字（偶数段: 0, 2, ...）のときは右端（スロット3）、逆（反転L字: 1, 3, ...）のときは左端（スロット0）
     const isL = chunkIndex % 2 === 0;
     const specialSlotIndex = isL ? 3 : 0;
     const specialPosture = resolveSpecialPosture(isL);
 
-    // 特殊スロット位置のみ傾き姿勢、残りは通常（upright）
+    // 寄りかかる隣の本がある（2冊以上の）段の特殊スロット位置のみ傾き姿勢、残りは通常（upright）
     const posture: BookPosture =
-      posInChunk === specialSlotIndex ? specialPosture : 'upright';
+      chunkSize >= 2 && posInChunk === specialSlotIndex
+        ? specialPosture
+        : 'upright';
 
     return {
       article,
@@ -65,7 +68,7 @@ export const BOOK_DIMENSIONS: Record<
   BookSizeCategory,
   { height: number; pcHeight: number; width: number; pcWidth: number }
 > = {
-  small: { height: 125, pcHeight: 195, width: 37, pcWidth: 48 },
+  small: { height: 125, pcHeight: 195, width: 37, pcWidth: 46 },
   medium: { height: 135, pcHeight: 210, width: 40, pcWidth: 52 },
   large: { height: 145, pcHeight: 225, width: 46, pcWidth: 60 },
 };

@@ -52,8 +52,8 @@ export const PipeBookshelf = ({
     for (let i = 0; i < displayedBooks.length; i += BOOKS_PER_SHELF) {
       chunks.push(displayedBooks.slice(i, i + BOOKS_PER_SHELF));
     }
-    // 最低2段、偶数段を確保
-    while (chunks.length % 2 !== 0 || chunks.length < 2) {
+    // 記事が0件のときのみ空の1段を確保（奇数段=右終わり / 偶数段=左終わりを許容）
+    if (chunks.length === 0) {
       chunks.push([]);
     }
 

@@ -45,6 +45,7 @@ export async function fetchQiitaArticles(): Promise<ArticleItem[]> {
       charCount: item.body ? item.body.length : 0,
       tags: item.tags.map((tag) => tag.name),
       publishedAt: item.created_at ? item.created_at.slice(0, 7) : '',
+      createdAt: item.created_at || '',
       author: item.user?.name || item.user?.id || 'Sorai',
     }));
   } catch (err) {

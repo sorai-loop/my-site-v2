@@ -49,7 +49,10 @@ export const Shelf = ({
   const booksAreaClass = [
     styles.shelfBooksArea,
     isEven ? styles.booksAreaEven : styles.booksAreaOdd,
-  ].join(' ');
+    isLast && styles.booksAreaLast,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={shelfClass} data-shelf-index={shelfIndex}>

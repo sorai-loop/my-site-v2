@@ -62,7 +62,8 @@ export const ShelfBooks = ({
 
     return articles.map((article, idx) => ({
       article,
-      posture: idx === specialSlotIndex ? specialPosture : 'upright',
+      posture:
+        count >= 2 && idx === specialSlotIndex ? specialPosture : 'upright',
     }));
   }, [articles, books, align]);
 

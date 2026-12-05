@@ -45,6 +45,15 @@
     padding-left: 14px;
     padding-right: 48px;
   }
+
+  /* 最終段は終端側エルボが上向きに立ち上がるため、本との干渉を防ぐ余白を確保 */
+  .shelfBooksArea.booksAreaEven.booksAreaLast {
+    padding-right: 48px;
+  }
+
+  .shelfBooksArea.booksAreaOdd.booksAreaLast {
+    padding-left: 48px;
+  }
 }
 
 /* ==========================================================================
@@ -52,7 +61,7 @@
    ========================================================================== */
 @media (min-width: 1380px) {
   .shelfUnit {
-    height: 470px;
+    height: 310px;
   }
 
   .shelfBooksArea {

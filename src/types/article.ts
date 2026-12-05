@@ -15,6 +15,7 @@ export type ArticleItem = {
   charCount: number;
   tags: string[];
   publishedAt: string;
+  createdAt?: string;
   author?: string;
   ogpUrl?: string;
 };

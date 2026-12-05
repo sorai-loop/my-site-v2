@@ -61,9 +61,9 @@
 }
 
 /* ==========================================================================
-   PC Overrides (@media min-width: 769px)
+   Wide PC Overrides (@media min-width: 1380px)
    ========================================================================== */
-@media (min-width: 769px) {
+@media (min-width: 1380px) {
   .slotPosture_tiltedLeft {
     padding-right: var(--tilt-padding-pc, 15px);
   }
