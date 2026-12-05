@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react';
 import styles from './ArticlesControlPanel.module.css';
 import { ControlPanelPipeFrame } from './ControlPanelPipeFrame';
+import {
+  SHELF_FITTING_SIZE,
+  SHELF_PIPE_SIZE,
+  SHELF_STROKE_WIDTH,
+} from './ShelfPipe';
 import { SpeedMeter } from './SpeedMeter';
 
 export type ArticlesControlPanelProps = {
@@ -11,6 +16,8 @@ export type ArticlesControlPanelProps = {
   onSelectTag: (tag: string) => void;
   searchQuery?: string;
   onSearchChange?: (query: string) => void;
+  /** ワイドPC表示かどうか（true時は本棚と同じ太い配管サイズを適用） */
+  isWide?: boolean;
   /** モバイル時など、検索窓の下に本棚を直接組み込む場合のスロット */
   children?: ReactNode;
   className?: string;
@@ -30,6 +37,7 @@ export const ArticlesControlPanel = ({
   onSelectTag,
   searchQuery = '',
   onSearchChange,
+  isWide = false,
   children,
   className,
 }: ArticlesControlPanelProps) => {
@@ -39,6 +47,9 @@ export const ArticlesControlPanel = ({
   return (
     <div className={className ? `${styles.controlPanel} ${className}` : styles.controlPanel}>
       <ControlPanelPipeFrame
+        pipeSize={isWide ? SHELF_PIPE_SIZE : undefined}
+        fittingSize={isWide ? SHELF_FITTING_SIZE : undefined}
+        strokeWidth={isWide ? SHELF_STROKE_WIDTH : undefined}
         upperContent={
           <div className={styles.gaugesCol}>
             {/* 総数カウンタ */}

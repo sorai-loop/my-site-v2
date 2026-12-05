@@ -9,7 +9,10 @@ import {
   ThreadGraphic,
   UnionGraphic,
 } from '../ui/Pipes';
+import { DEFAULT_PIPE_SIZE, DEFAULT_STROKE_WIDTH } from '../ui/Pipes/pipeProportions';
 import styles from './ControlPanelPipeFrame.module.css';
+
+const DEFAULT_FITTING_SIZE = 38;
 
 export type ControlPanelPipeFrameProps = {
   /**
@@ -20,6 +23,12 @@ export type ControlPanelPipeFrameProps = {
    * 下部スロット
    */
   lowerContent: ReactNode;
+  /** パイプ径（デフォルト: 14） */
+  pipeSize?: number;
+  /** 継手（エルボ・チーズ）外寸（デフォルト: 38） */
+  fittingSize?: number;
+  /** 線の太さ（デフォルト: 1.5） */
+  strokeWidth?: number;
   className?: string;
   style?: CSSProperties;
 };
@@ -31,35 +40,79 @@ export type ControlPanelPipeFrameProps = {
 export const ControlPanelPipeFrame = ({
   upperContent,
   lowerContent,
+  pipeSize = DEFAULT_PIPE_SIZE,
+  fittingSize = DEFAULT_FITTING_SIZE,
+  strokeWidth = DEFAULT_STROKE_WIDTH,
   className,
   style,
 }: ControlPanelPipeFrameProps) => {
+  const frameStyle = {
+    ['--pipe-fitting-size' as string]: `${fittingSize}px`,
+    ...style,
+  } as CSSProperties;
+
   return (
     <div
       className={className ? `${styles.pipeFrameBox} ${className}` : styles.pipeFrameBox}
-      style={style}
+      style={frameStyle}
     >
       {/* 1. 最上段パイプ行（右から入り左端で下へ折れる） */}
       <div className={styles.topPipeRow}>
-        <ElbowGraphic from="right" to="bottom" aria-hidden="true" />
+        <ElbowGraphic
+          from="right"
+          to="bottom"
+          size={fittingSize}
+          strokeWidth={strokeWidth}
+          aria-hidden="true"
+        />
         <div className={styles.topPipeWrapper}>
-          <StraightPipeGraphic flexible aria-hidden="true" />
+          <StraightPipeGraphic
+            flexible
+            pipeSize={pipeSize}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+          />
           <div style={{ position: 'absolute', left: '48px' }}>
-            <UnionGraphic aria-hidden="true" />
+            <UnionGraphic
+              size={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
           </div>
           <div style={{ position: 'absolute', right: '36px' }}>
-            <HexNutGraphic aria-hidden="true" />
+            <HexNutGraphic
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
           </div>
         </div>
-        <ElbowGraphic from="left" to="top" aria-hidden="true" />
+        <ElbowGraphic
+          from="left"
+          to="top"
+          size={fittingSize}
+          strokeWidth={strokeWidth}
+          aria-hidden="true"
+        />
       </div>
 
       {/* 2. 上部コンテンツ行（上縦管 ＋ 右側に上部スロット） */}
       <div className={styles.upperContentRow}>
         <div className={styles.verticalPipeCol}>
-          <StraightPipeGraphic vertical flexible aria-hidden="true" />
+          <StraightPipeGraphic
+            vertical
+            flexible
+            pipeSize={pipeSize}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+          />
           <div className={styles.pillarDecoration}>
-            <HexNutGraphic orientation="vertical" aria-hidden="true" />
+            <HexNutGraphic
+              orientation="vertical"
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
           </div>
         </div>
         {upperContent}
@@ -70,18 +123,41 @@ export const ControlPanelPipeFrame = ({
         <CheeseGraphic
           passThrough="vertical"
           branch="right"
+          size={fittingSize}
+          strokeWidth={strokeWidth}
           closed={true}
           aria-hidden="true"
         />
         <div className={styles.branchPipeWrapper}>
-          <StraightPipeGraphic flexible aria-hidden="true" />
+          <StraightPipeGraphic
+            flexible
+            pipeSize={pipeSize}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+          />
           <JointGroup style={{ position: 'absolute', left: '16px' }}>
-            <ThreadGraphic aria-hidden="true" />
-            <HexNutGraphic aria-hidden="true" />
+            <ThreadGraphic
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
+            <HexNutGraphic
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
           </JointGroup>
           <JointGroup style={{ position: 'absolute', right: '0px' }}>
-            <RingGraphic aria-hidden="true" />
-            <HexNutGraphic aria-hidden="true" />
+            <RingGraphic
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
+            <HexNutGraphic
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
           </JointGroup>
         </div>
       </div>
@@ -89,9 +165,20 @@ export const ControlPanelPipeFrame = ({
       {/* 4. 下部コンテンツ行（下縦管 ＋ 右側に下部スロット） */}
       <div className={styles.lowerContentRow}>
         <div className={styles.verticalPipeCol}>
-          <StraightPipeGraphic vertical flexible aria-hidden="true" />
+          <StraightPipeGraphic
+            vertical
+            flexible
+            pipeSize={pipeSize}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+          />
           <div className={styles.pillarDecoration}>
-            <RingGraphic orientation="vertical" aria-hidden="true" />
+            <RingGraphic
+              orientation="vertical"
+              pipeSize={pipeSize}
+              strokeWidth={strokeWidth}
+              aria-hidden="true"
+            />
           </div>
         </div>
         {lowerContent}
@@ -99,12 +186,29 @@ export const ControlPanelPipeFrame = ({
 
       {/* 5. 最下段フック行 */}
       <div className={styles.bottomHookRow}>
-        <ElbowGraphic from="top" to="right" aria-hidden="true" />
-        <div style={{ display: 'flex', alignItems: 'center', height: '38px' }}>
-          <StraightPipeGraphic length={32} aria-hidden="true" />
+        <ElbowGraphic
+          from="top"
+          to="right"
+          size={fittingSize}
+          strokeWidth={strokeWidth}
+          aria-hidden="true"
+        />
+        <div style={{ display: 'flex', alignItems: 'center', height: `${fittingSize}px` }}>
+          <StraightPipeGraphic
+            length={32}
+            pipeSize={pipeSize}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+          />
         </div>
-        <div style={{ position: 'relative', width: '38px', height: '38px' }}>
-          <ElbowGraphic from="left" to="top" aria-hidden="true" />
+        <div style={{ position: 'relative', width: `${fittingSize}px`, height: `${fittingSize}px` }}>
+          <ElbowGraphic
+            from="left"
+            to="top"
+            size={fittingSize}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+          />
         </div>
       </div>
     </div>

@@ -90,6 +90,7 @@ export const ArticlesSection = ({
             onSelectTag={handleSelectTag}
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
+            isWide={isWide}
           >
             {/* モバイル・中間画面: コントロールパネル内の検索窓の下に本棚を組み込む */}
             {!isWide && bookshelfElement}

@@ -22,7 +22,7 @@
 .topPipeWrapper {
   display: flex;
   align-items: center;
-  height: 38px;
+  height: var(--pipe-fitting-size, 38px);
   position: relative;
   flex: 1;
   min-width: 0;
@@ -39,7 +39,7 @@
 }
 
 .verticalPipeCol {
-  width: 38px;
+  width: var(--pipe-fitting-size, 38px);
   flex-shrink: 0;
   display: flex;
   justify-content: center;
@@ -62,7 +62,7 @@
 .cheeseBranchRow {
   display: flex;
   align-items: center;
-  height: 38px;
+  height: var(--pipe-fitting-size, 38px);
   width: 100%;
 }
 
