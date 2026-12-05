@@ -7,19 +7,6 @@
   width: 100%;
 }
 
-/* 100svh の実ピクセル高さを計測するための不可視ルーラー */
-.svhRuler {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100vh;
-  height: 100svh;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: -1;
-}
-
 .dossierFrame {
   display: flex;
   flex-direction: column;
@@ -226,25 +213,13 @@
 }
 
 /* ==========================================================================
-   モバイル・タブレット画面 (< 960px: 最大100svh ＆ 2ページ/3ページ自動切替)
+   モバイル・タブレット画面 (< 960px: NotebookSectionの枠内に収容 ＆ 2P/3P自動切替)
    ========================================================================== */
 @media (max-width: 959px) {
-  .profileSectionWrapper {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    padding-top: max(1.2rem, env(safe-area-inset-top, 0px));
-    padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
-    padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
-    padding-right: max(0.65rem, env(safe-area-inset-right, 0px));
-    overflow: visible !important;
-  }
-
   .dossierFrame {
     width: 100%;
-    height: auto;
-    max-height: 100vh;
-    max-height: 100svh;
+    height: 100%;
+    max-height: 100%;
     padding: 0.5rem 0.65rem max(0.45rem, env(safe-area-inset-bottom, 0px));
     gap: 0.45rem;
     box-sizing: border-box;

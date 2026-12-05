@@ -216,16 +216,15 @@
 }
 
 /* ==========================================================================
-   手記1ページ 統一ビューポートフィットモード
+   手記1ページ 統一モード（本文28行 = 100svh 固定）
    ========================================================================== */
 .section.pageFit {
   --notebook-pad-top: max(clamp(0.75rem, 2vh, 1.25rem), env(safe-area-inset-top, 0px));
   --notebook-pad-bottom: max(clamp(1rem, 2.5vh, 1.75rem), env(safe-area-inset-bottom, 0px));
-  /* モバイル安全下限 22px, 上限 28px (安定した 100svh を基準に計算し、スクロール時の伸縮ブレを防止) */
-  --line-height: clamp(
-    22px,
-    calc((100svh - var(--notebook-pad-top) - var(--notebook-pad-bottom)) / (var(--min-notebook-lines, 28) + 3)),
-    28px
+  /* 本文28行エリアがちょうど 100svh になる行高（極小画面での文字潰れ防止に下限 18px） */
+  --line-height: max(
+    18px,
+    calc(100svh / var(--min-notebook-lines, 28))
   );
   --baseline-shift: calc(var(--line-height) * 0.12);
   --baseline-shift-title: calc(var(--line-height) * 0.08);
@@ -296,6 +295,9 @@
 
 .pageFit .pageFooterLine {
   flex-shrink: 0;
+  height: var(--line-height);
+  min-height: var(--line-height);
+  padding-top: 0;
   margin-top: 0.5rem;
 }
 
@@ -338,15 +340,13 @@
     padding-right: 0.5rem;
   }
 
-  /* PC: pageFit 上書き設定 */
+  /* PC: pageFit 上書き設定（本文28行 = 100svh で全セクション統一） */
   .section.pageFit {
     --notebook-pad-top: clamp(1.2rem, 2.5vh, 2rem);
     --notebook-pad-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
-    /* PC安全下限 26px (フォント破壊防止), 上限 34px (スカスカ防止) */
-    --line-height: clamp(
-      26px,
-      calc((100dvh - var(--notebook-pad-top)) / (var(--min-notebook-lines, 28) + 3)),
-      34px
+    --line-height: max(
+      18px,
+      calc(100svh / var(--min-notebook-lines, 28))
     );
     --baseline-shift: calc(var(--line-height) * 0.12);
     --baseline-shift-title: calc(var(--line-height) * 0.08);

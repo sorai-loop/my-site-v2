@@ -146,7 +146,6 @@ export const StacksSection = ({
       title="Stacks"
       subtitle="Adventurer's Arsenal & Technical Notes"
       pageCode={`PAGE. 03 // INDEX-${activeTabMeta.indexLabel} [${activeTabMeta.shortTitle.toUpperCase()}]${pageIndicator}`}
-      isPageFit
       className={className}
       sideTabs={
         <nav

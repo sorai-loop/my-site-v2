@@ -26,9 +26,9 @@ export type NotebookSectionProps = {
   footerCode?: string;
   /** ページ最下部太線の右側に配置するアクション (ページ送りボタンなど) */
   footerAction?: ReactNode;
-  /** モバイル時に最大高さを100vh(100dvh)に収めるかどうか */
+  /** モバイル時に最大高さを100vh(100dvh)に収めるかどうか（互換用・非推奨） */
   isViewportHeight?: boolean;
-  /** ヘッダー＋本文28行をビューポート(100vh/100dvh)に収め、フッターを圏外へ押し出す手記1ページ統一モード */
+  /** ヘッダー＋本文28行(100svh)＋フッターの統一手記1ページモード（デフォルト: true） */
   isPageFit?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -39,10 +39,9 @@ export type NotebookSectionProps = {
  * NotebookSection (手記の1ページ共通レイアウトコンポーネント)
  * - サイト全体が1冊の手記であり、各セクションを「手記の1ページ」としてレンダリングする
  * - 基準モチーフ: トラベラーズノート レギュラーサイズ (横罫28行)
- * - 天余白 (1:3) -> ヘッダ線 -> セクション大見出し (h2) -> タイトル線
+ * - 本文28行エリア (.notebookBody) の高さを 100svh に統一し、上下にヘッダ(3行)・フッター(1行)を配置
  * - 1行SVG (RuledLine.svg) 背景と --line-height を同期
  * - 右端小口の縦長インデックス付箋スロット
- * - ページの罫線の終わりを示す太い線 -> 下の地余白 (セクション間余白)
  */
 export const NotebookSection = ({
   id,
@@ -58,7 +57,7 @@ export const NotebookSection = ({
   footerCode,
   footerAction,
   isViewportHeight = false,
-  isPageFit = false,
+  isPageFit = true,
   className,
   style,
   children,

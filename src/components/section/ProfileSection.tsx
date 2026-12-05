@@ -35,7 +35,6 @@ export const ProfileSection = ({
   const spreadGridRef = useRef<HTMLDivElement | null>(null);
   const page1Ref = useRef<HTMLDivElement | null>(null);
   const page2Ref = useRef<HTMLDivElement | null>(null);
-  const svhRulerRef = useRef<HTMLDivElement | null>(null);
 
   const totalPages: 2 | 3 = isTwoPage ? 2 : 3;
   const activePage: 1 | 2 | 3 =
@@ -46,7 +45,6 @@ export const ProfileSection = ({
     const gridEl = spreadGridRef.current;
     const p1El = page1Ref.current;
     const p2El = page2Ref.current;
-    const rulerEl = svhRulerRef.current;
     if (!frameEl || !gridEl || !p1El || !p2El) return;
 
     const evaluateStage = () => {
@@ -59,11 +57,18 @@ export const ProfileSection = ({
       const h2 = p2El.scrollHeight;
       if (h1 <= 0 || h2 <= 0) return;
 
-      const svh = rulerEl?.offsetHeight || window.innerHeight;
+      // 親(NotebookSectionの.notebookBody)の利用可能高さを基準に2P/3Pを判定
+      const parentEl = frameEl.parentElement;
+      const parentStyle = parentEl ? getComputedStyle(parentEl) : null;
+      const availableHeight = parentEl && parentStyle
+        ? parentEl.clientHeight -
+          parseFloat(parentStyle.paddingTop || '0') -
+          parseFloat(parentStyle.paddingBottom || '0')
+        : window.innerHeight;
       const chromeHeight = Math.max(0, frameEl.offsetHeight - gridEl.offsetHeight);
       const twoPageTotalHeight = chromeHeight + h1 + 8 + h2;
 
-      setIsTwoPage(twoPageTotalHeight <= svh);
+      setIsTwoPage(twoPageTotalHeight <= availableHeight);
     };
 
     evaluateStage();
@@ -71,7 +76,7 @@ export const ProfileSection = ({
     const observer = new ResizeObserver(evaluateStage);
     observer.observe(p1El);
     observer.observe(p2El);
-    if (rulerEl) observer.observe(rulerEl);
+    if (frameEl.parentElement) observer.observe(frameEl.parentElement);
     window.addEventListener('resize', evaluateStage);
 
     return () => {
@@ -148,15 +153,11 @@ export const ProfileSection = ({
       categoryBadge="個人調書"
       hasRuledLines={false}
       hasLeftMarginLine={false}
-      minLines={0}
-      isViewportHeight={false}
       footerCode="END OF DOSSIER // PROFILE & LINKS"
       className={[styles.profileSectionWrapper, className]
         .filter(Boolean)
         .join(' ')}
     >
-      <div ref={svhRulerRef} className={styles.svhRuler} aria-hidden="true" />
-
       <div
         ref={dossierFrameRef}
         className={styles.dossierFrame}
