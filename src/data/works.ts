@@ -7,7 +7,7 @@ export const WORKS_DATA: WorkItem[] = [
     period: '2026.09 - Present',
     startDate: '2026-09',
     description:
-      '冒険者の手記をコンセプトとした個人ポートフォリオサイト。SVGの知識を全力で注ぎ込んだ現状の私の全力作品',
+      '冒険者の手記をコンセプトとした個人サイト。一番上にある雲や看板、Articleのパイプ等、これまでの知識をフルで動員して作成しました。スチームパンクかっこいい！と思ってArticleのデザインを決めたはいいものの私に配管の知識がなかったためyoutubeで業者の動画を見て、モノタロウに登録し使いたいパーツの設計図等を見ながらテキストエディターで作成しました。書いたSVGをコンポーネントに移し替え、長さや中の文字ををprpsで任意に変更できるようにこだわっています。COMPLETED等のスタンプもSVGで作成しており、フィルターをうまくかけることによりスタンプの色ムラやにじみを出せるよう工夫しています。これを応用しStacksセクションは任意のSVGファイルのパスを与えるだけでフィルターをかけ、サイトに合うデザインにアイコンを変更するコンポーネントを使用しています。',
     stacks: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'SVG'],
     imagePath: '../assets/img/my-site-v2.png',
     siteUrl: 'https://sorai-portfolio.example.com',
@@ -24,7 +24,7 @@ export const WORKS_DATA: WorkItem[] = [
     startDate: '2026-10-17',
     completedDate: '2026-10-18',
     description:
-      'ワンクリックで待ち合わせをアシストするロケーション共有Webアプリ。メンバーの現在地と「本当の到着予定時刻」をマップ上にリアルタイム表示し、プライバシー保護のための位置情報ジャミング機能も搭載。JPHACKS 2026仙台会場にてブロックスポンサー賞を頂きました。',
+      'ワンクリックで待ち合わせをアシストするロケーション共有Webアプリ。メンバーの現在地と到着予定時刻をマップ上にリアルタイム表示する。プライバシー保護のための位置情報ジャミング機能も搭載。リリースできるよう誠意開発中！JPHACKS 2026仙台会場にてブロックスポンサー賞を頂きました。',
     stacks: [
       'React',
       'TypeScript',
@@ -43,7 +43,7 @@ export const WORKS_DATA: WorkItem[] = [
   },
   {
     id: 'portfolio-v1',
-    title: 'Portfolio',
+    title: 'my-site-v1',
     period: '2025.04 - 2026.08',
     startDate: '2025-04',
     completedDate: '2026-08',
@@ -51,6 +51,7 @@ export const WORKS_DATA: WorkItem[] = [
       'webの基礎を学ぶため制作。として構築した旧ポートフォリオサイト。HTML/CSS/JavaScriptを用いて基礎固めを行いながら制作。',
     stacks: ['HTML', 'CSS', 'JavaScript'],
     imagePath: '../assets/img/myportfolio.png',
+    githubUrl:'https://github.com/sorai-loop/MySite-v1',
     status: 'COMPLETED',
     caption: '旧ポートフォリオサイトの画面記録。',
     client: 'Personal Initiative',
@@ -63,7 +64,7 @@ export const WORKS_DATA: WorkItem[] = [
     startDate: '2025-09-26',
     completedDate: '2025-10-18',
     description:
-      '「起きる理由がある、朝を作る」をコンセプトにしたタスク管理＆目覚ましアプリ。アラームを止めるために設定した目標を音声認識で読み上げることで二度寝を防止しモチベーションを向上。Discord通知機能も搭載。',
+      '起きる理由がある朝を作るをコンセプトにしたタスク管理＆目覚ましアプリ。アラームを止めるために設定した目標を音声認識で読み上げることで二度寝を防止しモチベーションを向上。Discord通知機能も搭載。',
     stacks: [
       'Flutter',
       'Dart',
