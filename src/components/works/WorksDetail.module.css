@@ -149,11 +149,12 @@
 .description {
   font-family: var(--font-base), serif;
   font-size: 0.94rem;
-  line-height: 1.85;
+  line-height: 1.45;
   color: var(--color-text-main, #36332f);
   margin: 0 0 1.35rem;
-  text-align: justify;
-  letter-spacing: 0.04em;
+  text-align: left;
+  letter-spacing: -0.02em;
+  font-feature-settings: 'palt';
   overflow-wrap: break-word;
   word-break: break-word;
   min-width: 0;
@@ -162,12 +163,12 @@
 /* ドロップキャップ */
 .description::first-letter {
   font-family: var(--font-display), 'Shippori Mincho', serif;
-  font-size: 2.15rem;
+  font-size: 2.1rem;
   font-weight: normal;
   float: left;
-  line-height: 0.86;
-  margin-right: 0.45rem;
-  padding-top: 0.15rem;
+  line-height: 0.9;
+  margin-right: 0.3rem;
+  padding-top: 0.08rem;
   color: var(--color-heading, #2b2d31);
 }
 
@@ -445,7 +446,6 @@
     padding: 0 1.75rem 1.75rem;
   }
 
-  /* PCでは二重線バナーに強化 */
   .contentBanner {
     gap: 0.6rem;
     border-top: 3px double var(--color-border-subtle, #e1d8ba);
@@ -476,8 +476,8 @@
   }
 
   .description::first-letter {
-    font-size: 2.3rem;
-    margin-right: 0.4rem;
+    font-size: 2.2rem;
+    margin-right: 0.32rem;
   }
 
   .stacksSection {

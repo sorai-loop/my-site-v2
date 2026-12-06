@@ -1,25 +1,21 @@
 import type { WorkItem } from '../../types/work';
 import { DownArrowIcon } from '../ui/DownArrowIcon';
 import { StampGraphic } from '../ui/StampGraphic';
-import { WorksDetail } from './WorksDetail';
 import styles from './WorksItem.module.css';
 
 export type WorksItemProps = {
   work: WorkItem;
   index: number;
-  isOpen: boolean;
-  onToggle: () => void;
+  onSelect: () => void;
   dispatchNumber?: number;
 };
 
 export const WorksItem = ({
   work,
   index,
-  isOpen,
-  onToggle,
+  onSelect,
   dispatchNumber,
 }: WorksItemProps) => {
-  const contentId = `work-content-${work.id}`;
   const headerId = `work-header-${work.id}`;
   const num = dispatchNumber ?? work.dispatchNumber ?? index + 1;
   const issueNum = String(num).padStart(3, '0');
@@ -30,10 +26,9 @@ export const WorksItem = ({
         id={headerId}
         type="button"
         className={styles.trigger}
-        aria-label={`${work.title}の詳細を${isOpen ? '閉じる' : '開く'}`}
-        aria-expanded={isOpen}
-        aria-controls={contentId}
-        onClick={onToggle}
+        aria-label={`${work.title}の詳細を開く`}
+        aria-haspopup="dialog"
+        onClick={onSelect}
       >
         <div className={styles.triggerMain}>
           <div className={styles.dateline}>
@@ -50,28 +45,12 @@ export const WorksItem = ({
         </div>
 
         <div className={styles.triggerSide}>
-          <span className={styles.unfoldLabel}>
-            {isOpen ? 'CLOSE' : 'EXPAND'}
-          </span>
-          <span
-            className={`${styles.iconWrapper} ${
-              isOpen ? styles.iconOpen : ''
-            }`}
-          >
+          <span className={styles.unfoldLabel}>READ</span>
+          <span className={styles.iconWrapper}>
             <DownArrowIcon className={styles.arrowIcon} aria-hidden="true" />
           </span>
         </div>
       </button>
-
-      {isOpen && (
-        <WorksDetail
-          work={work}
-          index={index}
-          issueNum={issueNum}
-          contentId={contentId}
-          headerId={headerId}
-        />
-      )}
 
       {work.status && (
         <div className={styles.stampWrapper}>

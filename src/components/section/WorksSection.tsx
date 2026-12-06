@@ -3,6 +3,7 @@ import { WORKS_DATA } from '../../data/works';
 import type { WorkItem } from '../../types/work';
 import { sortAndNumberWorks } from '../../utils/sortWorks';
 import { WorksItem } from '../works/WorksItem';
+import { WorksModal } from '../works/WorksModal';
 import { NotebookSection } from './NotebookSection';
 import styles from './WorksSection.module.css';
 
@@ -20,15 +21,12 @@ export const WorksSection = ({
 }: WorksSectionProps) => {
   const sortedWorks = useMemo(() => sortAndNumberWorks(works), [works]);
 
-  const [openIds, setOpenIds] = useState<string[]>(() =>
-    sortedWorks.length > 0 ? [sortedWorks[0].id] : []
-  );
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const toggleItem = (id: string) => {
-    setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
+  const selectedWork =
+    selectedIndex !== null ? (sortedWorks[selectedIndex] ?? null) : null;
+
+  const handleClose = () => setSelectedIndex(null);
 
   return (
     <NotebookSection
@@ -46,11 +44,19 @@ export const WorksSection = ({
             work={work}
             index={index}
             dispatchNumber={work.dispatchNumber}
-            isOpen={openIds.includes(work.id)}
-            onToggle={() => toggleItem(work.id)}
+            onSelect={() => setSelectedIndex(index)}
           />
         ))}
       </ul>
+
+      {selectedWork && selectedIndex !== null && (
+        <WorksModal
+          work={selectedWork}
+          index={selectedIndex}
+          dispatchNumber={selectedWork.dispatchNumber}
+          onClose={handleClose}
+        />
+      )}
     </NotebookSection>
   );
 };
